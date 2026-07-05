@@ -38,3 +38,17 @@ pub fn draw_ui(f: &mut Frame, sim: &mut Simulator) {
         ])
     ];
     let header = Paragraph::new(header_text)
+        .block(Block::default().borders(Borders::ALL).style(Style::default().fg(Color::DarkGray)))
+        .alignment(ratatui::layout::Alignment::Center);
+    f.render_widget(header, chunks[0]);
+
+    // 2. Visualizer Animation Area
+    draw_visualizer(f, sim, chunks[1]);
+
+    // 3. Stats & Metaphor Table
+    draw_stats_and_metaphor(f, sim, chunks[2]);
+
+    // 4. Explanation & Info
+    draw_explanation(f, sim, chunks[3]);
+
+    // 5. Controls
