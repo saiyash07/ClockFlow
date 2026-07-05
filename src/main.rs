@@ -67,3 +67,12 @@ fn run_app<B: ratatui::backend::Backend>(
                         return Ok(());
                     }
                     KeyCode::Char(' ') => {
+                        sim.is_paused = !sim.is_paused;
+                    }
+                    KeyCode::Char('+') | KeyCode::Char('=') => {
+                        if sim.sim_speed_hz < 100 {
+                            sim.sim_speed_hz += 1;
+                        }
+                    }
+                    KeyCode::Char('-') | KeyCode::Char('_') => {
+                        if sim.sim_speed_hz > 1 {
