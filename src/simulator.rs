@@ -213,3 +213,13 @@ impl Simulator {
                 self.load_scenario(self.current_scenario);
                 return;
             }
+        }
+
+        let mut rng = rand::thread_rng();
+        let mut spawn_pulse_info = None;
+        let mut hit_inc = 0;
+        let mut miss_inc = 0;
+        let mut active_inc = 0;
+        let mut stall_inc = 0;
+        let mut next_explanation = self.explanation_text.clone();
+        let mut request_completed = false;
