@@ -59,3 +59,13 @@ pub struct Simulator {
     pub is_paused: bool,
     pub cache_hits: u64,
     pub cache_misses: u64,
+    pub cpu_stalled_cycles: u64,
+    pub cpu_active_cycles: u64,
+    
+    // Pulses moving along paths
+    pub pulses: Vec<Pulse>,
+    pub next_pulse_id: usize,
+
+    // Latency constants
+    pub ssd_latency_ns: u64,
+    pub ram_latency_ns: u64,
