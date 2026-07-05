@@ -175,3 +175,17 @@ fn draw_visualizer(f: &mut Frame, sim: &Simulator, area: Rect) {
                 let first_char = pulse.data_label.chars().next().unwrap_or('*');
                 canvas[path_y + 1][pos] = first_char;
             }
+        }
+    }
+
+    // Convert canvas to Span lines
+    let mut lines = Vec::new();
+    for row in 0..height {
+        let mut row_spans = Vec::new();
+        let mut current_text = String::new();
+        let mut last_color = Color::Reset;
+
+        for col in 0..width {
+            let ch = canvas[row][col];
+            let color = match ch {
+                '◆' => Color::Yellow,
