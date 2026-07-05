@@ -80,3 +80,13 @@ pub struct Simulator {
     // Queue of operations needed to finish the scenario
     pub pending_requests: VecDeque<RequestType>,
     pub current_active_request: Option<ActiveRequest>,
+    pub explanation_text: String,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum RequestType {
+    ReadSsd { size_mb: u32 },
+    ReadRam { size_kb: u32 },
+    CpuProcess { cycles: u64 },
+    WriteRam { size_kb: u32 },
+    WriteSsd { size_mb: u32 },
