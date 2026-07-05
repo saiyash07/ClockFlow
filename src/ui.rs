@@ -380,3 +380,17 @@ fn draw_controls(f: &mut Frame, area: Rect) {
     let controls_text = Line::from(vec![
         Span::styled(" [Space] ", Style::default().fg(Color::Black).bg(Color::Cyan)),
         Span::raw(" Pause/Resume  "),
+        Span::styled(" [+/-] ", Style::default().fg(Color::Black).bg(Color::Cyan)),
+        Span::raw(" Adjust Hz  "),
+        Span::styled(" [c] ", Style::default().fg(Color::Black).bg(Color::Cyan)),
+        Span::raw(" Toggle Cache  "),
+        Span::styled(" [Up/Down] ", Style::default().fg(Color::Black).bg(Color::Cyan)),
+        Span::raw(" Select Scenario  "),
+        Span::styled(" [q] ", Style::default().fg(Color::Black).bg(Color::Red)),
+        Span::raw(" Quit"),
+    ]);
+
+    let controls = Paragraph::new(controls_text)
+        .alignment(ratatui::layout::Alignment::Center);
+    f.render_widget(controls, area);
+}
