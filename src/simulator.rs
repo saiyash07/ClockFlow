@@ -90,3 +90,13 @@ pub enum RequestType {
     CpuProcess { cycles: u64 },
     WriteRam { size_kb: u32 },
     WriteSsd { size_mb: u32 },
+}
+
+#[derive(Clone, Debug)]
+pub struct ActiveRequest {
+    pub req_type: RequestType,
+    pub cycles_remaining: u64,
+    pub total_cycles: u64,
+}
+
+impl Simulator {
