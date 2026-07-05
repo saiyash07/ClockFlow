@@ -172,3 +172,13 @@ impl Simulator {
             }
         }
     }
+
+    pub fn tick(&mut self) {
+        if self.is_paused {
+            return;
+        }
+
+        self.clock_cycles += 1;
+        
+        // Update existing pulses
+        for pulse in &mut self.pulses {
