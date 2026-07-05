@@ -134,3 +134,17 @@ fn draw_visualizer(f: &mut Frame, sim: &Simulator, area: Rect) {
         },
         None => false,
     };
+
+    let cpu_status = if is_cpu_stalled { "STALLED" } else { "ACTIVE" };
+    for (i, c) in cpu_status.chars().enumerate() {
+        canvas[3][cpu_x + 3 + i] = c;
+    }
+
+    // Draw connecting pipelines (arrows)
+    // SSD to RAM
+    for col in (ssd_x + 14)..(ram_x) {
+        canvas[3][col] = '═';
+    }
+    canvas[3][ram_x - 1] = '>';
+
+    // RAM to Cache
