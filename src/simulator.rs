@@ -131,3 +131,13 @@ impl Simulator {
         sim
     }
 
+    pub fn load_scenario(&mut self, scenario: Scenario) {
+        self.current_scenario = scenario;
+        self.clock_cycles = 0;
+        self.cache_hits = 0;
+        self.cache_misses = 0;
+        self.cpu_stalled_cycles = 0;
+        self.cpu_active_cycles = 0;
+        self.pulses.clear();
+        self.pending_requests.clear();
+        self.current_active_request = None;
