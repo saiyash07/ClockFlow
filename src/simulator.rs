@@ -28,3 +28,14 @@ impl Scenario {
         }
     }
 }
+
+#[derive(Clone, Debug)]
+pub struct Pulse {
+    pub id: usize,
+    pub x_percent: f64, // 0.0 to 1.0 along the path
+    pub path_type: PathType,
+    pub data_label: &'static str,
+    pub direction: Direction, // Forward (load) or Backward (write/miss request)
+}
+
+#[derive(Clone, Copy, Debug, PartialEq)]
