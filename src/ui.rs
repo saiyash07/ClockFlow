@@ -312,3 +312,16 @@ fn draw_stats_and_metaphor(f: &mut Frame, sim: &Simulator, area: Rect) {
         [
             Constraint::Percentage(20),
             Constraint::Percentage(20),
+            Constraint::Percentage(25),
+            Constraint::Percentage(35),
+        ],
+    )
+    .header(
+        Row::new(vec!["Storage", "Latency", "Scaled Time", "Cooking Metaphor"])
+            .style(Style::default().fg(Color::Yellow).add_modifier(Modifier::UNDERLINED)),
+    )
+    .block(Block::default().title(" LATENCY SCALE REFERENCE ").borders(Borders::ALL).style(Style::default().fg(Color::Yellow)));
+
+    f.render_widget(table, chunks[1]);
+}
+
