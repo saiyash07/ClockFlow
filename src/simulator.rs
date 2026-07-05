@@ -39,3 +39,13 @@ pub struct Pulse {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
+pub enum PathType {
+    SsdToRam,
+    RamToCache,
+    CacheToCpu,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum Direction {
+    Forward,
+    Backward,
