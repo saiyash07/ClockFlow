@@ -325,3 +325,17 @@ fn draw_stats_and_metaphor(f: &mut Frame, sim: &Simulator, area: Rect) {
     f.render_widget(table, chunks[1]);
 }
 
+fn cell_styled(text: &'static str, fg: Color, bold: bool) -> Span<'static> {
+    let mut style = Style::default().fg(fg);
+    if bold {
+        style = style.add_modifier(Modifier::BOLD);
+    }
+    Span::styled(text, style)
+}
+
+fn draw_explanation(f: &mut Frame, sim: &Simulator, area: Rect) {
+    let explanation_block = Block::default()
+        .title(" EASY EXPLANATION ")
+        .borders(Borders::ALL)
+        .style(Style::default().fg(Color::Green));
+
