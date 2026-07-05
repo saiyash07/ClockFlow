@@ -24,3 +24,11 @@ fn main() -> Result<(), Box<dyn Error>> {
     execute!(stdout, EnterAlternateScreen, EnableMouseCapture)?;
     let backend = CrosstermBackend::new(stdout);
     let mut terminal = Terminal::new(backend)?;
+
+    // Create simulator
+    let mut sim = Simulator::new();
+
+    let res = run_app(&mut terminal, &mut sim);
+
+    // Restore terminal
+    disable_raw_mode()?;
