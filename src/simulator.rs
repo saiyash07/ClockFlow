@@ -285,3 +285,13 @@ impl Simulator {
                 active.cycles_remaining -= 1;
             }
         }
+
+        if request_completed {
+            self.current_active_request = None;
+        }
+
+        if let Some((path, label, dir)) = spawn_pulse_info {
+            self.spawn_pulse(path, label, dir);
+        }
+    }
+
