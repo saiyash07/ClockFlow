@@ -366,3 +366,17 @@ fn draw_explanation(f: &mut Frame, sim: &Simulator, area: Rect) {
         ]),
         Line::from(vec![
             Span::styled("Metaphor Context: ", Style::default().fg(Color::Yellow).add_modifier(Modifier::BOLD)),
+            Span::raw(active_desc),
+        ]),
+    ];
+
+    let paragraph = Paragraph::new(paragraph_text)
+        .block(explanation_block)
+        .wrap(Wrap { trim: true });
+    f.render_widget(paragraph, area);
+}
+
+fn draw_controls(f: &mut Frame, area: Rect) {
+    let controls_text = Line::from(vec![
+        Span::styled(" [Space] ", Style::default().fg(Color::Black).bg(Color::Cyan)),
+        Span::raw(" Pause/Resume  "),
