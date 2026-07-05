@@ -339,3 +339,17 @@ fn draw_explanation(f: &mut Frame, sim: &Simulator, area: Rect) {
         .borders(Borders::ALL)
         .style(Style::default().fg(Color::Green));
 
+    let active_desc = if let Some(active) = &sim.current_active_request {
+        match active.req_type {
+            RequestType::ReadSsd { .. } | RequestType::WriteSsd { .. } => {
+                "The CPU needs files from the SSD. Think of this like the Chef walking all the way down the hall to the pantry to grab flour. Everything halts while we wait!"
+            }
+            RequestType::ReadRam { .. } | RequestType::WriteRam { .. } => {
+                if sim.cache_enabled {
+                    "Checking RAM. This is like grabbing tools from the kitchen counter. Faster than the pantry, but much slower than having it directly on the plate!"
+                } else {
+                    "With Cache disabled, every memory request goes all the way to RAM (the counter). This limits execution speed dramatically."
+                }
+            }
+            RequestType::CpuProcess { .. } => {
+                "The CPU has the data on the plate (Cache) and is crunching numbers instantly. The Chef doesn't have to wait for anything!"
