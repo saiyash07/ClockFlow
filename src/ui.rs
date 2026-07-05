@@ -120,3 +120,17 @@ fn draw_visualizer(f: &mut Frame, sim: &Simulator, area: Rect) {
     }
 
     // Inside Cache
+    let cache_inner = if sim.cache_enabled { "4 ns (L3)" } else { "DISABLED" };
+    for (i, c) in cache_inner.chars().enumerate() {
+        canvas[3][cache_x + 2 + i] = c;
+    }
+
+    // Inside CPU Status
+    let is_cpu_stalled = match &sim.current_active_request {
+        Some(active) => match active.req_type {
+            RequestType::ReadSsd { .. } | RequestType::WriteSsd { .. } => true,
+            RequestType::ReadRam { .. } | RequestType::WriteRam { .. } => !sim.cache_enabled,
+            _ => false,
+        },
+        None => false,
+    };
