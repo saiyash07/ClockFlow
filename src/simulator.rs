@@ -100,3 +100,13 @@ pub struct ActiveRequest {
 }
 
 impl Simulator {
+    pub fn new() -> Self {
+        let mut sim = Self {
+            current_scenario: Scenario::OpenBrowser,
+            clock_cycles: 0,
+            sim_speed_hz: 10,
+            cache_enabled: true,
+            is_paused: false,
+            cache_hits: 0,
+            cache_misses: 0,
+            cpu_stalled_cycles: 0,
