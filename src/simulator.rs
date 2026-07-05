@@ -141,3 +141,14 @@ impl Simulator {
         self.pulses.clear();
         self.pending_requests.clear();
         self.current_active_request = None;
+
+        match scenario {
+            Scenario::OpenBrowser => {
+                self.explanation_text = "Launching Web Browser: Reading browser assets from SSD pantry...".to_string();
+                self.pending_requests.push_back(RequestType::ReadSsd { size_mb: 20 });
+                self.pending_requests.push_back(RequestType::ReadRam { size_kb: 512 });
+                self.pending_requests.push_back(RequestType::CpuProcess { cycles: 15 });
+                self.pending_requests.push_back(RequestType::ReadRam { size_kb: 1024 });
+                self.pending_requests.push_back(RequestType::CpuProcess { cycles: 30 });
+            }
+            Scenario::SaveLargeFile => {
