@@ -66,3 +66,16 @@ fn draw_visualizer(f: &mut Frame, sim: &Simulator, area: Rect) {
         f.render_widget(Paragraph::new("Terminal too small to render visualizer"), area);
         return;
     }
+
+    // Set up component positions inside the block
+    let ssd_x = 2;
+    let ram_x = 24;
+    let cache_x = 48;
+    let cpu_x = 70;
+
+    let width = inner_area.width as usize;
+    let height = inner_area.height as usize;
+    let mut canvas = vec![vec![' '; width]; height];
+
+    // Helper to draw a box
+    let draw_box = |canvas: &mut Vec<Vec<char>>, x: usize, y: usize, w: usize, h: usize, title: &str| {
