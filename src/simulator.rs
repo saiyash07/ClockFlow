@@ -203,3 +203,13 @@ impl Simulator {
                     RequestType::WriteRam { size_kb } => (*size_kb as u64) / 64,
                     RequestType::WriteSsd { size_mb } => (*size_mb as u64) * 10,
                 };
+                self.current_active_request = Some(ActiveRequest {
+                    req_type: next_req,
+                    cycles_remaining: cycles,
+                    total_cycles: cycles,
+                });
+            } else {
+                // Done with all requests in scenario - restart/loop it
+                self.load_scenario(self.current_scenario);
+                return;
+            }
