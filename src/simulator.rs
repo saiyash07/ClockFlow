@@ -1,3 +1,4 @@
+// Latency simulator state machine
 use std::collections::VecDeque;
 use rand::Rng;
 
