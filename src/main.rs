@@ -1,3 +1,4 @@
+// App entrypoint and keyboard loop
 mod simulator;
 mod ui;
 
