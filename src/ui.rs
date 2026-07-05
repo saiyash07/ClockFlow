@@ -257,3 +257,17 @@ fn draw_stats_and_metaphor(f: &mut Frame, sim: &Simulator, area: Rect) {
             Span::raw("• Simulated Clock Cycles: "),
             Span::styled(format!("{}", sim.clock_cycles), Style::default().fg(Color::White)),
         ]),
+        Line::from(vec![
+            Span::raw("• CPU Busy/Active Cycles: "),
+            Span::styled(format!("{}", sim.cpu_active_cycles), Style::default().fg(Color::Green)),
+        ]),
+        Line::from(vec![
+            Span::raw("• CPU Stalled/Idle Cycles: "),
+            Span::styled(format!("{}", sim.cpu_stalled_cycles), Style::default().fg(Color::Red)),
+        ]),
+        Line::from(vec![
+            Span::raw("• Effective CPU Efficiency: "),
+            Span::styled(format!("{:.1}%", utilization), Style::default().fg(if utilization > 50.0 { Color::Green } else { Color::Red })),
+        ]),
+        Line::from(vec![
+            Span::raw("• Cache Hit Rate: "),
