@@ -69,3 +69,14 @@ pub struct Simulator {
     // Latency constants
     pub ssd_latency_ns: u64,
     pub ram_latency_ns: u64,
+    pub cache_latency_ns: u64,
+    pub cpu_latency_ns: u64,
+
+    // Animation ticks for individual components
+    pub ssd_load_progress: f64,
+    pub ram_load_progress: f64,
+    pub cache_load_progress: f64,
+
+    // Queue of operations needed to finish the scenario
+    pub pending_requests: VecDeque<RequestType>,
+    pub current_active_request: Option<ActiveRequest>,
