@@ -223,3 +223,14 @@ impl Simulator {
         let mut stall_inc = 0;
         let mut next_explanation = self.explanation_text.clone();
         let mut request_completed = false;
+
+        if let Some(ref active) = self.current_active_request {
+            match active.req_type {
+                RequestType::ReadSsd { .. } | RequestType::WriteSsd { .. } => {
+                    stall_inc = 1;
+                    next_explanation = "⚡ Bottleneck! CPU Stalled waiting for slow SSD (Pantry). Speed: ~100MB/s (100,000ns latency).".to_string();
+                    if rng.gen_bool(0.2) {
+                        spawn_pulse_info = Some((PathType::SsdToRam, "Data Block", Direction::Forward));
+                    }
+                }
+                RequestType::ReadRam { .. } | RequestType::WriteRam { .. } => {
