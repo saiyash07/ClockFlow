@@ -110,3 +110,14 @@ impl Simulator {
             cache_hits: 0,
             cache_misses: 0,
             cpu_stalled_cycles: 0,
+            cpu_active_cycles: 0,
+            pulses: Vec::new(),
+            next_pulse_id: 0,
+            
+            // Realistic Latency in ns
+            ssd_latency_ns: 100_000, // 100 microseconds
+            ram_latency_ns: 100,     // 100 nanoseconds
+            cache_latency_ns: 4,      // 4 nanoseconds (L3 Cache)
+            cpu_latency_ns: 1,       // ~0.3 - 1 nanosecond (CPU Cycle)
+
+            ssd_load_progress: 0.0,
