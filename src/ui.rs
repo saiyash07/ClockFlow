@@ -93,3 +93,17 @@ fn draw_visualizer(f: &mut Frame, sim: &Simulator, area: Rect) {
         canvas[y+h-1][x+w-1] = '┘';
 
         // Title
+        let title_chars = title.chars().collect::<Vec<char>>();
+        for i in 0..title_chars.len() {
+            if i + 1 < w - 2 {
+                canvas[y][x + 2 + i] = title_chars[i];
+            }
+        }
+    };
+
+    // Draw component boxes
+    draw_box(&mut canvas, ssd_x, 1, 14, 5, "SSD (Pantry)");
+    draw_box(&mut canvas, ram_x, 1, 14, 5, "RAM (Counter)");
+    draw_box(&mut canvas, cache_x, 1, 14, 5, "CACHE (Plate)");
+    draw_box(&mut canvas, cpu_x, 1, 14, 5, "ALU / CPU");
+
