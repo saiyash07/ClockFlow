@@ -234,3 +234,13 @@ impl Simulator {
                     }
                 }
                 RequestType::ReadRam { .. } | RequestType::WriteRam { .. } => {
+                    if self.cache_enabled {
+                        if rng.gen_bool(0.7) {
+                            active_inc = 1;
+                            hit_inc = 1;
+                            next_explanation = "🟢 Cache Hit! Found data in Cache (Plate). Reading at 80GB/s (4ns latency).".to_string();
+                            if rng.gen_bool(0.4) {
+                                spawn_pulse_info = Some((PathType::CacheToCpu, "Hot Cache Line", Direction::Forward));
+                            }
+                        } else {
+                            stall_inc = 1;
