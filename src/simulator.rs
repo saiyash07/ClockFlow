@@ -49,3 +49,13 @@ pub enum PathType {
 pub enum Direction {
     Forward,
     Backward,
+}
+
+pub struct Simulator {
+    pub current_scenario: Scenario,
+    pub clock_cycles: u64,
+    pub sim_speed_hz: u32, // Hertz: updates per second
+    pub cache_enabled: bool,
+    pub is_paused: bool,
+    pub cache_hits: u64,
+    pub cache_misses: u64,
