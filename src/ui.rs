@@ -148,3 +148,16 @@ fn draw_visualizer(f: &mut Frame, sim: &Simulator, area: Rect) {
     canvas[3][ram_x - 1] = '>';
 
     // RAM to Cache
+    for col in (ram_x + 14)..(cache_x) {
+        canvas[3][col] = '═';
+    }
+    canvas[3][cache_x - 1] = '>';
+
+    // Cache to CPU
+    for col in (cache_x + 14)..(cpu_x) {
+        canvas[3][col] = '═';
+    }
+    canvas[3][cpu_x - 1] = '>';
+
+    // Render pulses on top of the canvas
+    for pulse in &sim.pulses {
