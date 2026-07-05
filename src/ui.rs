@@ -107,3 +107,16 @@ fn draw_visualizer(f: &mut Frame, sim: &Simulator, area: Rect) {
     draw_box(&mut canvas, cache_x, 1, 14, 5, "CACHE (Plate)");
     draw_box(&mut canvas, cpu_x, 1, 14, 5, "ALU / CPU");
 
+    // Inside SSD
+    let ssd_inner = "100,000 ns";
+    for (i, c) in ssd_inner.chars().enumerate() {
+        canvas[3][ssd_x + 2 + i] = c;
+    }
+
+    // Inside RAM
+    let ram_inner = "100 ns";
+    for (i, c) in ram_inner.chars().enumerate() {
+        canvas[3][ram_x + 3 + i] = c;
+    }
+
+    // Inside Cache
