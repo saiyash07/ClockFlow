@@ -182,3 +182,14 @@ impl Simulator {
         
         // Update existing pulses
         for pulse in &mut self.pulses {
+            let speed = match pulse.path_type {
+                PathType::SsdToRam => 0.015,
+                PathType::RamToCache => 0.06,
+                PathType::CacheToCpu => 0.20,
+            };
+            pulse.x_percent += speed;
+        }
+
+        // Remove pulses that completed their paths
+        self.pulses.retain(|p| p.x_percent < 1.0);
+
