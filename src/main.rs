@@ -76,3 +76,11 @@ fn run_app<B: ratatui::backend::Backend>(
                     }
                     KeyCode::Char('-') | KeyCode::Char('_') => {
                         if sim.sim_speed_hz > 1 {
+                            sim.sim_speed_hz -= 1;
+                        }
+                    }
+                    KeyCode::Char('c') | KeyCode::Char('C') => {
+                        sim.cache_enabled = !sim.cache_enabled;
+                    }
+                    KeyCode::Up => {
+                        let next_scenario = match sim.current_scenario {
