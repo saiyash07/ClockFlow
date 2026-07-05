@@ -50,3 +50,11 @@ fn run_app<B: ratatui::backend::Backend>(
     terminal: &mut Terminal<B>,
     sim: &mut Simulator,
 ) -> io::Result<()> {
+    let mut last_tick = Instant::now();
+    loop {
+        terminal.draw(|f| ui::draw_ui(f, sim))?;
+
+        // Calculate timeout based on simulator speed
+        let tick_duration = Duration::from_millis((1000 / sim.sim_speed_hz).max(10) as u64);
+        let timeout = tick_duration
+            .checked_sub(last_tick.elapsed())
