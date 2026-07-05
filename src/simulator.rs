@@ -264,3 +264,14 @@ impl Simulator {
                     next_explanation = "🔥 CPU executing instructions at full speed from Cache/Registers. Latency: <1ns.".to_string();
                     if rng.gen_bool(0.5) {
                         spawn_pulse_info = Some((PathType::CacheToCpu, "Inst Pulse", Direction::Forward));
+                    }
+                }
+            }
+
+            if active.cycles_remaining <= 1 {
+                request_completed = true;
+            }
+        }
+
+        // Apply state updates
+        self.cpu_active_cycles += active_inc;
