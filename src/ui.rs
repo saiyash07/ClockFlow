@@ -216,3 +216,17 @@ fn draw_visualizer(f: &mut Frame, sim: &Simulator, area: Rect) {
             }
             current_text.push(ch);
         }
+        if !current_text.is_empty() {
+            row_spans.push(Span::styled(current_text, Style::default().fg(last_color)));
+        }
+        lines.push(Line::from(row_spans));
+    }
+
+    let paragraph = Paragraph::new(lines).block(main_block);
+    f.render_widget(paragraph, area);
+}
+
+fn draw_stats_and_metaphor(f: &mut Frame, sim: &Simulator, area: Rect) {
+    let chunks = Layout::default()
+        .direction(LayoutDirection::Horizontal)
+        .constraints([
