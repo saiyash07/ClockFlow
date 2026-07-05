@@ -162,3 +162,13 @@ impl Simulator {
                 for _ in 0..10 {
                     self.pending_requests.push_back(RequestType::CpuProcess { cycles: 10 });
                 }
+            }
+            Scenario::LoadGame => {
+                self.explanation_text = "Loading Game Level: Streaming 150MB of texture assets from SSD pantry directly into RAM...".to_string();
+                self.pending_requests.push_back(RequestType::ReadSsd { size_mb: 150 });
+                self.pending_requests.push_back(RequestType::CpuProcess { cycles: 10 });
+                self.pending_requests.push_back(RequestType::ReadSsd { size_mb: 50 });
+                self.pending_requests.push_back(RequestType::CpuProcess { cycles: 10 });
+            }
+        }
+    }
