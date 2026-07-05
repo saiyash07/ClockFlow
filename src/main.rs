@@ -102,3 +102,12 @@ fn run_app<B: ratatui::backend::Backend>(
                     }
                     _ => {}
                 }
+            }
+        }
+
+        if last_tick.elapsed() >= tick_duration {
+            sim.tick();
+            last_tick = Instant::now();
+        }
+    }
+}
