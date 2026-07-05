@@ -41,3 +41,12 @@ fn main() -> Result<(), Box<dyn Error>> {
 
     if let Err(err) = res {
         println!("{:?}", err);
+    }
+
+    Ok(())
+}
+
+fn run_app<B: ratatui::backend::Backend>(
+    terminal: &mut Terminal<B>,
+    sim: &mut Simulator,
+) -> io::Result<()> {
