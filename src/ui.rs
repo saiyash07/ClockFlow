@@ -25,3 +25,16 @@ pub fn draw_ui(f: &mut Frame, sim: &mut Simulator) {
         Line::from(vec![
             Span::styled(" ⚡ THE DATA FLOW SIMULATOR ⚡ ", Style::default().fg(Color::Yellow).add_modifier(Modifier::BOLD)),
             Span::styled(" [The Clock Cycle & Latency Visualizer] ", Style::default().fg(Color::Cyan)),
+            if sim.is_paused {
+                Span::styled(" (PAUSED) ", Style::default().fg(Color::Red).add_modifier(Modifier::SLOW_BLINK))
+            } else {
+                Span::styled(" (RUNNING @ ", Style::default().fg(Color::Green))
+            },
+            if !sim.is_paused {
+                Span::styled(format!("{} Hz)", sim.sim_speed_hz), Style::default().fg(Color::Green).add_modifier(Modifier::BOLD))
+            } else {
+                Span::raw("")
+            }
+        ])
+    ];
+    let header = Paragraph::new(header_text)
