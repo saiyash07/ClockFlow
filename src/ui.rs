@@ -298,3 +298,17 @@ fn draw_stats_and_metaphor(f: &mut Frame, sim: &Simulator, area: Rect) {
             cell_styled("100 ns", Color::Yellow, false),
             cell_styled("5 Minutes", Color::Yellow, false),
             cell_styled("Kitchen Counter", Color::Yellow, false),
+        ]),
+        Row::new(vec![
+            cell_styled("SSD", Color::White, true),
+            cell_styled("100,000 ns", Color::Red, false),
+            cell_styled("4 Days", Color::Red, false),
+            cell_styled("Pantry Down Hall", Color::Red, false),
+        ]),
+    ];
+
+    let table = Table::new(
+        rows,
+        [
+            Constraint::Percentage(20),
+            Constraint::Percentage(20),
