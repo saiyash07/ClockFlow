@@ -244,3 +244,13 @@ impl Simulator {
                             }
                         } else {
                             stall_inc = 1;
+                            miss_inc = 1;
+                            next_explanation = "🔴 Cache Miss! Fetching data from RAM (Countertop). Speed: ~25GB/s (100ns latency).".to_string();
+                            if rng.gen_bool(0.3) {
+                                spawn_pulse_info = Some((PathType::RamToCache, "RAM Page", Direction::Forward));
+                            }
+                        }
+                    } else {
+                        stall_inc = 1;
+                        miss_inc = 1;
+                        next_explanation = "🔴 Cache Miss! Fetching data from RAM (Countertop). Speed: ~25GB/s (100ns latency).".to_string();
