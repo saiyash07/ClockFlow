@@ -121,3 +121,13 @@ impl Simulator {
             cpu_latency_ns: 1,       // ~0.3 - 1 nanosecond (CPU Cycle)
 
             ssd_load_progress: 0.0,
+            ram_load_progress: 0.0,
+            cache_load_progress: 0.0,
+            pending_requests: VecDeque::new(),
+            current_active_request: None,
+            explanation_text: String::new(),
+        };
+        sim.load_scenario(Scenario::OpenBrowser);
+        sim
+    }
+
