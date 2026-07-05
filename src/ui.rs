@@ -202,3 +202,17 @@ fn draw_visualizer(f: &mut Frame, sim: &Simulator, area: Rect) {
                     } else if col >= cpu_x && col < cpu_x + 14 && row >= 1 && row < 6 {
                         if is_cpu_stalled { Color::Red } else { Color::Green }
                     } else {
+                        Color::Reset
+                    }
+                }
+            };
+
+            if color != last_color {
+                if !current_text.is_empty() {
+                    row_spans.push(Span::styled(current_text.clone(), Style::default().fg(last_color)));
+                    current_text.clear();
+                }
+                last_color = color;
+            }
+            current_text.push(ch);
+        }
