@@ -230,3 +230,16 @@ fn draw_stats_and_metaphor(f: &mut Frame, sim: &Simulator, area: Rect) {
     let chunks = Layout::default()
         .direction(LayoutDirection::Horizontal)
         .constraints([
+            Constraint::Percentage(45), // Statistics
+            Constraint::Percentage(55), // Latency/Metaphor Legend Table
+        ])
+        .split(area);
+
+    // 1. Statistics Box
+    let total_cycles = sim.cpu_active_cycles + sim.cpu_stalled_cycles;
+    let utilization = if total_cycles > 0 {
+        (sim.cpu_active_cycles as f64 / total_cycles as f64) * 100.0
+    } else {
+        0.0
+    };
+    let hit_ratio = if sim.cache_hits + sim.cache_misses > 0 {
