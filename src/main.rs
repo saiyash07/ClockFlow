@@ -84,3 +84,12 @@ fn run_app<B: ratatui::backend::Backend>(
                     }
                     KeyCode::Up => {
                         let next_scenario = match sim.current_scenario {
+                            Scenario::OpenBrowser => Scenario::LoadGame,
+                            Scenario::SaveLargeFile => Scenario::OpenBrowser,
+                            Scenario::MathLoop => Scenario::SaveLargeFile,
+                            Scenario::LoadGame => Scenario::MathLoop,
+                        };
+                        sim.load_scenario(next_scenario);
+                    }
+                    KeyCode::Down => {
+                        let next_scenario = match sim.current_scenario {
