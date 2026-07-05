@@ -189,3 +189,16 @@ fn draw_visualizer(f: &mut Frame, sim: &Simulator, area: Rect) {
             let ch = canvas[row][col];
             let color = match ch {
                 '◆' => Color::Yellow,
+                '┌' | '┐' | '└' | '┘' | '─' | '│' => Color::DarkGray,
+                '═' | '>' => Color::DarkGray,
+                _ => {
+                    // Check if inside specific boxes to apply custom coloring
+                    if col >= ssd_x && col < ssd_x + 14 && row >= 1 && row < 6 {
+                        Color::LightRed
+                    } else if col >= ram_x && col < ram_x + 14 && row >= 1 && row < 6 {
+                        Color::LightYellow
+                    } else if col >= cache_x && col < cache_x + 14 && row >= 1 && row < 6 {
+                        if sim.cache_enabled { Color::LightGreen } else { Color::Red }
+                    } else if col >= cpu_x && col < cpu_x + 14 && row >= 1 && row < 6 {
+                        if is_cpu_stalled { Color::Red } else { Color::Green }
+                    } else {
