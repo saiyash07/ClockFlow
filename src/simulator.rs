@@ -254,3 +254,13 @@ impl Simulator {
                         stall_inc = 1;
                         miss_inc = 1;
                         next_explanation = "🔴 Cache Miss! Fetching data from RAM (Countertop). Speed: ~25GB/s (100ns latency).".to_string();
+                        if rng.gen_bool(0.3) {
+                            spawn_pulse_info = Some((PathType::RamToCache, "RAM Page", Direction::Forward));
+                        }
+                    }
+                }
+                RequestType::CpuProcess { .. } => {
+                    active_inc = 1;
+                    next_explanation = "🔥 CPU executing instructions at full speed from Cache/Registers. Latency: <1ns.".to_string();
+                    if rng.gen_bool(0.5) {
+                        spawn_pulse_info = Some((PathType::CacheToCpu, "Inst Pulse", Direction::Forward));
