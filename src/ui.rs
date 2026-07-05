@@ -1,3 +1,4 @@
+// User Interface rendering utilizing Ratatui
 use crate::simulator::{Simulator, PathType, RequestType};
 use ratatui::{
     layout::{Constraint, Direction as LayoutDirection, Layout, Rect},
