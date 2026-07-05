@@ -295,3 +295,14 @@ impl Simulator {
         }
     }
 
+    fn spawn_pulse(&mut self, path: PathType, label: &'static str, _dir: Direction) {
+        self.next_pulse_id += 1;
+        self.pulses.push(Pulse {
+            id: self.next_pulse_id,
+            x_percent: 0.0,
+            path_type: path,
+            data_label: label,
+            direction: _dir,
+        });
+    }
+}
