@@ -52,3 +52,17 @@ pub fn draw_ui(f: &mut Frame, sim: &mut Simulator) {
     draw_explanation(f, sim, chunks[3]);
 
     // 5. Controls
+    draw_controls(f, chunks[4]);
+}
+
+fn draw_visualizer(f: &mut Frame, sim: &Simulator, area: Rect) {
+    let main_block = Block::default()
+        .title(" DATA PIPELINE ANIMATION ")
+        .borders(Borders::ALL)
+        .style(Style::default().fg(Color::LightBlue));
+
+    let inner_area = main_block.inner(area);
+    if inner_area.height < 8 {
+        f.render_widget(Paragraph::new("Terminal too small to render visualizer"), area);
+        return;
+    }
