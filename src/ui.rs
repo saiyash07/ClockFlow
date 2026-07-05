@@ -271,3 +271,16 @@ fn draw_stats_and_metaphor(f: &mut Frame, sim: &Simulator, area: Rect) {
         ]),
         Line::from(vec![
             Span::raw("• Cache Hit Rate: "),
+            Span::styled(format!("{:.1}% (Hits: {}, Misses: {})", hit_ratio, sim.cache_hits, sim.cache_misses), Style::default().fg(Color::Yellow)),
+        ]),
+    ];
+
+    let stats_widget = Paragraph::new(stats_text)
+        .block(Block::default().title(" SIMULATOR STATISTICS ").borders(Borders::ALL).style(Style::default().fg(Color::White)));
+    f.render_widget(stats_widget, chunks[0]);
+
+    // 2. Metaphor Table
+    let rows = vec![
+        Row::new(vec![
+            cell_styled("CPU Regs", Color::White, true),
+            cell_styled("0.3 ns", Color::Green, false),
