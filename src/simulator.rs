@@ -152,3 +152,13 @@ impl Simulator {
                 self.pending_requests.push_back(RequestType::CpuProcess { cycles: 30 });
             }
             Scenario::SaveLargeFile => {
+                self.explanation_text = "Saving Large File: Compressing memory buffers in CPU, copying to countertop RAM, writing to SSD pantry...".to_string();
+                self.pending_requests.push_back(RequestType::CpuProcess { cycles: 40 });
+                self.pending_requests.push_back(RequestType::WriteRam { size_kb: 2048 });
+                self.pending_requests.push_back(RequestType::WriteSsd { size_mb: 50 });
+            }
+            Scenario::MathLoop => {
+                self.explanation_text = "Matrix Loop: Computing heavily. All code/data loaded into CPU Cache. Maximum execution speed!".to_string();
+                for _ in 0..10 {
+                    self.pending_requests.push_back(RequestType::CpuProcess { cycles: 10 });
+                }
