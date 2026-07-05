@@ -243,3 +243,17 @@ fn draw_stats_and_metaphor(f: &mut Frame, sim: &Simulator, area: Rect) {
         0.0
     };
     let hit_ratio = if sim.cache_hits + sim.cache_misses > 0 {
+        (sim.cache_hits as f64 / (sim.cache_hits + sim.cache_misses) as f64) * 100.0
+    } else {
+        0.0
+    };
+
+    let stats_text = vec![
+        Line::from(vec![
+            Span::raw("• Simulation Scenario: "),
+            Span::styled(sim.current_scenario.name(), Style::default().fg(Color::Cyan).add_modifier(Modifier::BOLD)),
+        ]),
+        Line::from(vec![
+            Span::raw("• Simulated Clock Cycles: "),
+            Span::styled(format!("{}", sim.clock_cycles), Style::default().fg(Color::White)),
+        ]),
