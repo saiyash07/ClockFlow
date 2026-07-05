@@ -161,3 +161,17 @@ fn draw_visualizer(f: &mut Frame, sim: &Simulator, area: Rect) {
 
     // Render pulses on top of the canvas
     for pulse in &sim.pulses {
+        let (start, end, path_y) = match pulse.path_type {
+            PathType::SsdToRam => (ssd_x + 14, ram_x - 1, 3),
+            PathType::RamToCache => (ram_x + 14, cache_x - 1, 3),
+            PathType::CacheToCpu => (cache_x + 14, cpu_x - 1, 3),
+        };
+        let length = end - start;
+        let pos = start + ((pulse.x_percent * length as f64) as usize).min(length);
+        if pos < width {
+            canvas[path_y][pos] = '◆';
+            // Draw a tiny text label below if room
+            if path_y + 1 < height && pos + 2 < width {
+                let first_char = pulse.data_label.chars().next().unwrap_or('*');
+                canvas[path_y + 1][pos] = first_char;
+            }
