@@ -275,3 +275,13 @@ impl Simulator {
 
         // Apply state updates
         self.cpu_active_cycles += active_inc;
+        self.cpu_stalled_cycles += stall_inc;
+        self.cache_hits += hit_inc;
+        self.cache_misses += miss_inc;
+        self.explanation_text = next_explanation;
+
+        if let Some(ref mut active) = self.current_active_request {
+            if active.cycles_remaining > 0 {
+                active.cycles_remaining -= 1;
+            }
+        }
