@@ -18,3 +18,13 @@ impl Scenario {
             Scenario::LoadGame => "Load 3D Game Level",
         }
     }
+
+    pub fn description(&self) -> &'static str {
+        match self {
+            Scenario::OpenBrowser => "Loads browser binary from SSD into RAM, reads local cache config, processes HTML/JS elements in Cache/CPU.",
+            Scenario::SaveLargeFile => "Compresses in-memory data in CPU Cache, dumps large buffers to RAM, then sequentially writes down to SSD.",
+            Scenario::MathLoop => "Repeatedly processes data already loaded in CPU Cache. Extremely high cache hits and CPU efficiency.",
+            Scenario::LoadGame => "Loads massive textures and 3D assets from SSD to RAM. Heavy SSD bottlenecks and CPU stalling.",
+        }
+    }
+}
