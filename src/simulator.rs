@@ -193,3 +193,13 @@ impl Simulator {
         // Remove pulses that completed their paths
         self.pulses.retain(|p| p.x_percent < 1.0);
 
+        // Process current request
+        if self.current_active_request.is_none() {
+            if let Some(next_req) = self.pending_requests.pop_front() {
+                let cycles = match &next_req {
+                    RequestType::ReadSsd { size_mb } => (*size_mb as u64) * 8,
+                    RequestType::ReadRam { size_kb } => (*size_kb as u64) / 64,
+                    RequestType::CpuProcess { cycles } => *cycles,
+                    RequestType::WriteRam { size_kb } => (*size_kb as u64) / 64,
+                    RequestType::WriteSsd { size_mb } => (*size_mb as u64) * 10,
+                };
