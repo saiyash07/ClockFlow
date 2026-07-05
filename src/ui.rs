@@ -79,3 +79,17 @@ fn draw_visualizer(f: &mut Frame, sim: &Simulator, area: Rect) {
 
     // Helper to draw a box
     let draw_box = |canvas: &mut Vec<Vec<char>>, x: usize, y: usize, w: usize, h: usize, title: &str| {
+        for col in x..x+w {
+            canvas[y][col] = '─';
+            canvas[y+h-1][col] = '─';
+        }
+        for row in y..y+h {
+            canvas[row][x] = '│';
+            canvas[row][x+w-1] = '│';
+        }
+        canvas[y][x] = '┌';
+        canvas[y][x+w-1] = '┐';
+        canvas[y+h-1][x] = '└';
+        canvas[y+h-1][x+w-1] = '┘';
+
+        // Title
