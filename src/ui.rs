@@ -284,3 +284,17 @@ fn draw_stats_and_metaphor(f: &mut Frame, sim: &Simulator, area: Rect) {
         Row::new(vec![
             cell_styled("CPU Regs", Color::White, true),
             cell_styled("0.3 ns", Color::Green, false),
+            cell_styled("1 Second", Color::Green, false),
+            cell_styled("Eating/Hands", Color::Green, false),
+        ]),
+        Row::new(vec![
+            cell_styled("L3 Cache", Color::White, true),
+            cell_styled("4 ns", Color::Green, false),
+            cell_styled("12 Seconds", Color::Green, false),
+            cell_styled("Cutting Board", Color::LightGreen, false),
+        ]),
+        Row::new(vec![
+            cell_styled("RAM", Color::White, true),
+            cell_styled("100 ns", Color::Yellow, false),
+            cell_styled("5 Minutes", Color::Yellow, false),
+            cell_styled("Kitchen Counter", Color::Yellow, false),
