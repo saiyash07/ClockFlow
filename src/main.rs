@@ -58,3 +58,12 @@ fn run_app<B: ratatui::backend::Backend>(
         let tick_duration = Duration::from_millis((1000 / sim.sim_speed_hz).max(10) as u64);
         let timeout = tick_duration
             .checked_sub(last_tick.elapsed())
+            .unwrap_or(Duration::from_secs(0));
+
+        if event::poll(timeout)? {
+            if let Event::Key(key) = event::read()? {
+                match key.code {
+                    KeyCode::Char('q') | KeyCode::Esc => {
+                        return Ok(());
+                    }
+                    KeyCode::Char(' ') => {
