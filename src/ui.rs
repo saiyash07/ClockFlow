@@ -353,3 +353,16 @@ fn draw_explanation(f: &mut Frame, sim: &Simulator, area: Rect) {
             }
             RequestType::CpuProcess { .. } => {
                 "The CPU has the data on the plate (Cache) and is crunching numbers instantly. The Chef doesn't have to wait for anything!"
+            }
+        }
+    } else {
+        "Starting next action..."
+    };
+
+    let paragraph_text = vec![
+        Line::from(vec![
+            Span::styled("Current Action: ", Style::default().fg(Color::Cyan).add_modifier(Modifier::BOLD)),
+            Span::raw(sim.explanation_text.clone()),
+        ]),
+        Line::from(vec![
+            Span::styled("Metaphor Context: ", Style::default().fg(Color::Yellow).add_modifier(Modifier::BOLD)),
